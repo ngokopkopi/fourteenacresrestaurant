@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fourteen Acres | Cita Rasa Segar, Bahan Lokal</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e2a2f;
+      background-color: #fefaf5;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .logo, .nav-links a, .hero-subtitle, .section-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header / navigation */
+    header {
+      background: rgba(255, 250, 240, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e2dcd5;
+      padding: 0.75rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #2b5e3b;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: #b97f44;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e2f;
+      font-family: 'Inter', sans-serif;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #b1622c;
+    }
+
+    .mobile-menu {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #2b5e3b;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      background-color: #b97f44;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #b97f44;
+      color: #b97f44;
+    }
+
+    .btn-outline:hover {
+      background: #b97f44;
+      color: white;
+    }
+
+    .btn:hover {
+      background-color: #9a6234;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .hero-tagline {
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      color: #2b5e3b;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #b97f44;
+      margin: 0.8rem auto 0;
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+      color: #2f3e2e;
+    }
+
+    .about-img {
+      flex: 1;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2);
+    }
+
+    .about-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .about-img:hover img {
+      transform: scale(1.02);
+    }
+
+    /* menu highlights */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .menu-card-content {
+      padding: 1.5rem;
+    }
+
+    .menu-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #2b5e3b;
+    }
+
+    .menu-card p {
+      color: #5a6e4a;
+      margin-bottom: 1rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #b97f44;
+      font-size: 1.2rem;
+    }
+
+    /* farm fresh banner */
+    .farm-banner {
+      background: #eef3e4;
+      text-align: center;
+      padding: 3rem;
+      border-radius: 48px;
+      margin: 2rem 0;
+    }
+
+    .farm-banner i {
+      font-size: 2.5rem;
+      color: #2b5e3b;
+      margin-bottom: 1rem;
+    }
+
+    /* reservation & contact */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-info {
+      flex: 1;
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    .contact-info h3, .reserve-form h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: #2b5e3b;
+    }
+
+    .info-detail {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    .info-detail i {
+      width: 32px;
+      font-size: 1.3rem;
+      color: #b97f44;
+    }
+
+    .reserve-form {
+      flex: 1;
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid #ddd6cb;
+      border-radius: 28px;
+      font-family: 'Inter', sans-serif;
+      background: #fefaf5;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #b97f44;
+      box-shadow: 0 0 0 3px rgba(185,127,68,0.2);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+    }
+
+    /* footer */
+    footer {
+      background: #1e2a1c;
+      color: #dfe6d8;
+      padding: 2.5rem 0 1.5rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-links a {
+      color: #dfe6d8;
+      margin-left: 1.2rem;
+      font-size: 1.3rem;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: #b97f44;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      border-top: 1px solid #3b4a35;
+      padding-top: 1.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: #fffaf2;
+        padding: 1.2rem 0;
+        gap: 1rem;
+        text-align: center;
+        border-radius: 28px;
+        margin-top: 1rem;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .about-grid {
+        flex-direction: column;
+      }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        width: 80%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-container">
+    <div class="logo">
+      <a href="#">Fourteen <span>Acres</span></a>
+    </div>
+    <div class="mobile-menu" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#about">Kisah Kami</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact">Reservasi</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1>Fourteen Acres</h1>
+      <div class="hero-tagline">Cita rasa segar, bahan-bahan lokal.</div>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn">Lihat Menu</a>
+        <a href="#contact" class="btn btn-outline">Pesan Meja</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About: the fourteen acres story -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Dari kebun kami ke piring Anda</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Berlokasi di pedesaan yang hijau, <strong>Fourteen Acres</strong> lebih dari sekadar restoran — ini adalah perayaan terhadap alam yang mengelilingi kami. Nama kami menghormati lahan pertanian bersejarah tempat kami menanam sayuran warisan, memelihara unggas bebas kandang, dan bermitra dengan kebun serta peternakan susu terdekat.</p>
+          <p>Setiap hidangan bercerita tentang musim dan rasa hormat terhadap alam. Kami memanen saat fajar, memasak dengan penuh perhatian, dan menyajikan hidangan yang mencerminkan karakter asli bahan-bahan lokal. Dari kebun ke meja Anda, kesegaran tidak pernah dikompromikan.</p>
+          <p><i class="fas fa-leaf" style="color:#b97f44; margin-right: 8px;"></i> Pertanian berkelanjutan · Dapur tanpa limbah · nyata dari kebun ke meja</p>
+          <a href="#menu" class="btn" style="margin-top: 1.5rem; display: inline-block;">Jelajahi menu musiman</a>
+        </div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Lahan pertanian Fourteen Acres" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Highlights -->
+  <section id="menu" style="background-color: #f8f3ec;">
+    <div class="container">
+      <h2 class="section-title">Pilihan Musiman</h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Mangkuk Hasil Kebun" loading="lazy">
+          <div class="menu-card-content">
+            <h3>Mangkuk Hasil Kebun</h3>
+            <p>Sayuran akar panggang, pesto kangkung, biji panggang, keju kambing whipped, balsamic tua.</p>
+            <span class="price">Rp 165.000</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" alt="Burger Daging Sapi Heritage" loading="lazy">
+          <div class="menu-card-content">
+            <h3>Burger Daging Sapi Heritage</h3>
+            <p>Daging sapi grass-fed, keju cheddar tua, bawang karamel, aioli, roti brioche, dengan kentang goreng triple-cooked.</p>
+            <span class="price">Rp 199.000</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Salmon Panggang" loading="lazy">
+          <div class="menu-card-content">
+            <h3>Salmon Panggang</h3>
+            <p>Salmon Skotlandia, mentega bawang putih liar, kentang baru tumbuk, asparagus hangus, emulsi lemon.</p>
+            <span class="price">Rp 235.000</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1633933358116-a54b6972c2dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Risotto Jamur Liar" loading="lazy">
+          <div class="menu-card-content">
+            <h3>Risotto Jamur Liar</h3>
+            <p>Beras Carnaroli, jamur hasil hutan, minyak truffle, keripik parmesan, rempah segar & parmesan tua.</p>
+            <span class="price">Rp 189.000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="farm-banner">
+        <i class="fas fa-tractor"></i>
+        <h3 style="font-size: 1.6rem; margin: 0.5rem 0;">Menu Degustasi Fourteen Acres</h3>
+        <p>6 hidangan terinspirasi panen mingguan · Rp 650.000 per orang · tersedia padanan wine</p>
+        <a href="#contact" class="btn" style="margin-top: 1rem;">Pesan pengalaman rasa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation & Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Pesan Meja Anda</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Kunjungi Kami</h3>
+          <div class="info-detail">
+            <i class="fas fa-location-dot"></i>
+            <span>Fourteen Acres Farm Lane, Oxon, OX25 4FD, Inggris Raya</span>
+          </div>
+          <div class="info-detail">
+            <i class="fas fa-phone-alt"></i>
+            <span>+44 1865 778 342</span>
+          </div>
+          <div class="info-detail">
+            <i class="fas fa-envelope"></i>
+            <span>hello@fourteenacres.co.uk</span>
+          </div>
+          <div class="info-detail">
+            <i class="fas fa-clock"></i>
+            <span>Rabu – Minggu: 12:00 – 14:30 | 18:00 – 21:30<br>Senin – Selasa: Tutup (acara pribadi)</span>
+          </div>
+          <div style="margin-top: 1.8rem;">
+            <img src="https://placehold.co/400x180/f0ede8/8b7a63?text=Peta+%26+Petunjuk+Arah" alt="Placeholder peta" style="width:100%; border-radius: 24px; border: 1px solid #e2dcd5;">
+            <p style="font-size: 0.8rem; margin-top: 0.5rem;"><i class="fas fa-tree"></i> Berada di pedesaan Cotswolds — lahan parkir luas & tempat duduk di taman.</p>
+          </div>
+        </div>
+
+        <div class="reserve-form">
+          <h3>Reservasi Meja</h3>
+          <form id="reservationForm" action="#" method="post">
+            <div class="form-group">
+              <input type="text" placeholder="Nama lengkap" required>
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Alamat email" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" placeholder="Nomor telepon">
+            </div>
+            <div class="form-group">
+              <input type="date" required>
+            </div>
+            <div class="form-group">
+              <select required>
+                <option value="">Jumlah tamu</option>
+                <option>1 tamu</option>
+                <option>2 tamu</option>
+                <option>3 tamu</option>
+                <option>4 tamu</option>
+                <option>5-8 tamu</option>
+                <option>8+ (area privat)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <select required>
+                <option value="">Pilih waktu</option>
+                <option>12:00</option>
+                <option>12:30</option>
+                <option>13:00</option>
+                <option>13:30</option>
+                <option>18:00</option>
+                <option>18:30</option>
+                <option>19:00</option>
+                <option>19:30</option>
+                <option>20:00</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea rows="2" placeholder="Permintaan khusus / pantangan makanan"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width:100%;">Kirim Permintaan Reservasi</button>
+            <p style="font-size: 0.75rem; margin-top: 1rem; text-align: center;">Kami akan mengonfirmasi pemesanan Anda dalam waktu 4 jam.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="logo" style="color:#dfe6d8;">Fourteen Acres</div>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Tripadvisor"><i class="fab fa-tripadvisor"></i></a>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 Fourteen Acres Restaurant — Cita rasa segar, bahan-bahan lokal. Hak Cipta Dilindungi.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.75rem;">Didukung oleh etika sumber daya & menu musiman</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu toggle
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  mobileBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  // close mobile menu after clicking a link
+  const navItems = document.querySelectorAll('.nav-links a');
+  navItems.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Smooth scroll for anchor links (ensure hash links work)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+        // update URL without jumping
+        history.pushState(null, null, targetId);
+      }
+    });
+  });
+
+  // Simple reservation alert (demo)
+  const reservationForm = document.getElementById('reservationForm');
+  if (reservationForm) {
+    reservationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert("Terima kasih! Permintaan reservasi Anda telah dikirim. Kami akan segera mengonfirmasi meja Anda di Fourteen Acres.");
+      reservationForm.reset();
+    });
+  }
+</script>
+</body>
+</html>
